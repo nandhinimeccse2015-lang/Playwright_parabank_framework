@@ -25,7 +25,8 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+reporter: [['list'], ['html', { open: 'never' }]],
+
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
@@ -33,7 +34,12 @@ export default defineConfig({
 
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    // Save a trace only when a test fails (for debugging)
+trace: 'retain-on-failure',
+// Save a screenshot only when a test fails
+screenshot: 'only-on-failure',
+// Save a video only when a test fails
+video: 'retain-on-failure',
   },
 
   /* Configure projects for major browsers */
