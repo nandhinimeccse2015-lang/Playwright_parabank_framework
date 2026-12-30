@@ -1,9 +1,9 @@
 // Import Playwright's base test so we can extend it with our own fixtures
 import { test as base } from '@playwright/test';
-// Import the LoginPage page object our fixture will create
+// Import the page objects our fixtures will create for tests
 import { LoginPage } from '../pages/LoginPage';
-// Import the AccountsOverviewPage page object our fixture will create
 import { AccountsOverviewPage } from '../pages/AccountsOverviewPage';
+import { TransferFundsPage } from '../pages/TransferFundsPage';
 
 // Declare what extra fixtures our tests can ask for (TypeScript type)
 type Fixtures = {
@@ -11,6 +11,8 @@ type Fixtures = {
   loginPage: LoginPage;
   // A ready-made AccountsOverviewPage, built when a test asks
   accountsOverviewPage: AccountsOverviewPage;
+  // A ready-made TransferFundsPage, built when a test asks
+  transferFundsPage: TransferFundsPage;
 };
 
 // Create our own test object with the custom fixtures added
@@ -24,6 +26,11 @@ export const test = base.extend<Fixtures>({
   accountsOverviewPage: async ({ page }, use) => {
     // Hand the test an AccountsOverviewPage on the same tab
     await use(new AccountsOverviewPage(page));
+  },
+  // How to build the transferFundsPage fixture
+  transferFundsPage: async ({ page }, use) => {
+    // Hand the test a TransferFundsPage on the same tab
+    await use(new TransferFundsPage(page));
   },
 });
 
