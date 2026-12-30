@@ -11,7 +11,11 @@ test.describe('Accounts Overview', () => {
     await loginPage.goto();
     // Log in with the username and password from .env
     await loginPage.login(parabankUser.username, parabankUser.password);
-  });
+   });
+   
+
+   // Runs before every test: open Accounts Overview (already logged in)
+
 
   // Test 1: the overview page loads after login
   test('accounts overview page is loaded after login', async ({ accountsOverviewPage }) => {

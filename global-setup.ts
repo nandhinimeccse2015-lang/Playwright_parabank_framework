@@ -1,10 +1,12 @@
-// Import Playwright's request tool to call ParaBank without a browser
+// Import Playwright's request tool and chromium browser
 import { request } from '@playwright/test';
 // Import the test user whose credentials come from .env via user.ts
 import { parabankUser } from './test-data/user';
 
-// This runs once before all tests: make sure our test user exists
-// and has at least 2 accounts (needed for transfer tests)
+// Runs once before all tests:
+// 1. Ensure our user exists (register if demo database reset)
+// 2. Ensure at least 2 accounts exist
+// 3. Log in once and save the session for all tests to reuse
 export default async function globalSetup() {
   // Create an API client pointing at the ParaBank site
   const api = await request.newContext({
@@ -60,7 +62,7 @@ export default async function globalSetup() {
   accountsUrl = accountsUrl + customer.id;
   accountsUrl = accountsUrl + '/accounts';
 
-  // Fetch the list of accounts our user already has
+  // Fetch the accounts our user already has
   const accountsResponse = await api.get(accountsUrl, {
     headers: { Accept: 'application/json' },
   });
@@ -81,10 +83,10 @@ export default async function globalSetup() {
     const createResponse = await api.post(createUrl, {
       headers: { Accept: 'application/json' },
     });
-    // Log whether it worked
     console.log('Create account status: ' + createResponse.status());
   }
 
   // Close the API client
   await api.dispose();
+
 }

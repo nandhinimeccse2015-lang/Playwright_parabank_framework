@@ -19,6 +19,8 @@ export class AccountsOverviewPage {
     ).toBeVisible();
   }
 
+
+
   // Navigate to the Transfer Funds page via the left menu link
  // Click the user-visible "Transfer Funds" link
 
