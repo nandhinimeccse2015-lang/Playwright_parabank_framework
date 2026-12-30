@@ -1,0 +1,5 @@
+[
+  { "name": "Electricity Board", "accountNumber": "11111", "amount": "10" },
+  { "name": "Water Board", "accountNumber": "22222", "amount": "5" },
+  { "name": "Internet Provider", "accountNumber": "33333", "amount": "15" }
+]

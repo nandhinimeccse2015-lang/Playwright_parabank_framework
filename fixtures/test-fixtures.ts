@@ -1,38 +1,38 @@
-// Import Playwright's base test so we can extend it with our own fixtures
-import { test as base } from '@playwright/test';
-// Import the page objects our fixtures will create for tests
+// Import Playwright's base test and rename it to base
+import { test as base, expect } from '@playwright/test';
+// Import our page object classes
 import { LoginPage } from '../pages/LoginPage';
 import { AccountsOverviewPage } from '../pages/AccountsOverviewPage';
 import { TransferFundsPage } from '../pages/TransferFundsPage';
+import { BillPayPage } from '../pages/BillPayPage';
 
-// Declare what extra fixtures our tests can ask for (TypeScript type)
+// Describe which fixtures tests can ask for, and their types
 type Fixtures = {
-  // A ready-made LoginPage, built by Playwright when a test asks
   loginPage: LoginPage;
-  // A ready-made AccountsOverviewPage, built when a test asks
   accountsOverviewPage: AccountsOverviewPage;
-  // A ready-made TransferFundsPage, built when a test asks
   transferFundsPage: TransferFundsPage;
+  billPayPage: BillPayPage;
 };
 
-// Create our own test object with the custom fixtures added
+// Extend the base test with our fixtures
 export const test = base.extend<Fixtures>({
-  // How to build the loginPage fixture
+  // Build a LoginPage for any test that asks for loginPage
   loginPage: async ({ page }, use) => {
-    // Hand the test a LoginPage connected to its browser tab
     await use(new LoginPage(page));
   },
-  // How to build the accountsOverviewPage fixture
+  // Build an AccountsOverviewPage for any test that asks for it
   accountsOverviewPage: async ({ page }, use) => {
-    // Hand the test an AccountsOverviewPage on the same tab
     await use(new AccountsOverviewPage(page));
   },
-  // How to build the transferFundsPage fixture
+  // Build a TransferFundsPage for any test that asks for it
   transferFundsPage: async ({ page }, use) => {
-    // Hand the test a TransferFundsPage on the same tab
     await use(new TransferFundsPage(page));
+  },
+  // Build a BillPayPage for any test that asks for it
+  billPayPage: async ({ page }, use) => {
+    await use(new BillPayPage(page));
   },
 });
 
-// Re-export expect so tests import test + expect from one place
-export { expect } from '@playwright/test';
+// Re-export expect so specs import everything from one place
+export { expect };

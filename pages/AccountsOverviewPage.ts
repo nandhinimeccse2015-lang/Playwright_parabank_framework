@@ -26,13 +26,7 @@ export class AccountsOverviewPage {
     await this.page.getByRole('link', { name: 'Transfer Funds' }).click();
   }
 
-  // Navigate to the Bill Pay page via the left menu link
-      // Click the user-visible "Bill Pay" link
-
-  async openBillPay() {
-    await this.page.getByRole('link', { name: 'Bill Pay' }).click();
-  }
-
+  
 
 
  // Read the first account id from the page at runtime (never hard-code it)
@@ -49,4 +43,12 @@ async getFirstAccountId(): Promise<string> {
   const accountId = await accountLink.innerText();
   return accountId.trim();
 }
+
+// Navigate to the Bill Pay page via the left menu link
+      // Click the user-visible "Bill Pay" link
+
+  async openBillPay() {
+    await this.page.getByRole('link', { name: 'Bill Pay' }).click();
+  }
+
 }
